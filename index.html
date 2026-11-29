@@ -480,7 +480,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 calc(26px + env(safe-area
     instagramUrl: "https://www.instagram.com/renegade.millennials/",
     steamUrl: "",
     trailerVimeoId: "1250918168",      /* el número del vídeo de Vimeo (vimeo.com/123456789 -> "123456789"). Vacío = no sale el botón «Ver tráiler» */
-    demoUrl: "https://renegademillennials.itch.io/renegade-millennials"      /* dónde se descarga la demo (la página de itch.io). Vacío = lleva a proximamente.html */
+    demoUrl: "https://github.com/Renegademillennials/renegademillennials.github.io/releases/latest/download/Renegade-Millennials-Demo-Windows.zip"      /* descarga directa de la demo (José, 2026-11-29): el zip de la última «release» de GitHub; una demo nueva = release nueva con el MISMO nombre de archivo. Vacío = lleva a proximamente.html */
   };
   /* ========================================================= */
 
@@ -547,7 +547,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 calc(26px + env(safe-area
 
   /* --- enlace de la demo, debajo de «Cómpralo ahora» --- */
   var demos = document.querySelectorAll("[data-demo]");
-  for (i = 0; i < demos.length; i++) if (CONFIG.demoUrl) { demos[i].href = CONFIG.demoUrl; demos[i].target = "_blank"; demos[i].rel = "noopener"; }
+  for (i = 0; i < demos.length; i++) if (CONFIG.demoUrl) { demos[i].href = CONFIG.demoUrl; demos[i].rel = "noopener"; if (/\.zip$/.test(CONFIG.demoUrl)) demos[i].setAttribute("download", ""); else demos[i].target = "_blank"; }
 
   /* --- correo de contacto --- */
   var correos = document.querySelectorAll("[data-correo]");
