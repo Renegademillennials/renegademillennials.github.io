@@ -50,15 +50,15 @@ ol b{color:var(--sun);font-weight:600}
   <p class="lang-es">Si ya tienes tu clave, no tienes que comprar nada: descarga el juego aquí y actívalo con ella. Sin clave el juego no arranca.</p>
   <p class="lang-en">If you already have your key, you don't need to buy anything: download the game here and activate it with your key. The game won't start without one.</p>
   <ol class="lang-es">
-    <li><b>Descarga</b> el juego con el botón de abajo (un .zip de unos 1,8 GB, para Windows).</li>
+    <li><b>Descarga</b> el juego con el botón de abajo: te lleva a itch.io, donde eliges tu versión (Windows o Mac).</li>
     <li><b>Descomprímelo</b> en la carpeta que quieras.</li>
-    <li><b>Abre</b> «Renegade Millennials.exe».</li>
+    <li><b>Abre</b> el juego («Renegade Millennials.exe» en Windows).</li>
     <li><b>Escribe tu clave</b> cuando te la pida. Necesitas internet la primera vez. Una clave vale para 2 ordenadores.</li>
   </ol>
   <ol class="lang-en">
-    <li><b>Download</b> the game with the button below (a .zip of about 1.8 GB, for Windows).</li>
+    <li><b>Download</b> the game with the button below: it takes you to itch.io, where you pick your version (Windows or Mac).</li>
     <li><b>Unzip</b> it anywhere you like.</li>
-    <li><b>Open</b> "Renegade Millennials.exe".</li>
+    <li><b>Open</b> the game ("Renegade Millennials.exe" on Windows).</li>
     <li><b>Type your key</b> when asked. You need internet the first time. One key works on 2 computers.</li>
   </ol>
   <div class="acciones">
@@ -71,9 +71,9 @@ ol b{color:var(--sun);font-weight:600}
 <script>
 (function () {
   /* Dónde está el .zip del juego completo para quien ya tiene clave. Vacío = el botón sale apagado con el aviso «muy pronto». */
-  var DESCARGA_URL = "";
+  var DESCARGA_URL = "https://renegademillennials.itch.io/renegade-millennials";      /* la página de itch.io: ahí elige Windows o Mac (José, 2026-11-29) */
   var b = document.getElementById("descarga");
-  if (DESCARGA_URL) { b.href = DESCARGA_URL; b.removeAttribute("aria-disabled"); }
+  if (DESCARGA_URL) { b.href = DESCARGA_URL; b.target = "_blank"; b.rel = "noopener"; b.removeAttribute("aria-disabled"); }
   else { document.getElementById("pronto").hidden = false; }
 
   var saved = null;
