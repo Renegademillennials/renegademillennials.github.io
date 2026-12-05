@@ -251,6 +251,16 @@ footer{border-top:1px solid var(--line);padding:26px 0 calc(26px + env(safe-area
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .texto,.franja .arte img{opacity:1!important;transform:none!important}
 }
+/* ventana de Contacto: el mailto no hace nada si el ordenador no tiene programa de correo (José, 5-dic) */
+#cajaCorreo{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:#000a;padding:20px}
+#cajaCorreo.on{display:flex}
+#cajaCorreo .in{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:26px;max-width:460px;width:100%;color:var(--fg);text-align:center;box-shadow:0 10px 40px #000c}
+#cajaCorreo h3{margin:0 0 6px;font-size:24px}
+#cajaCorreo .dir{font:700 18px/1.3 monospace;color:var(--sun);word-break:break-all;margin:10px 0 18px;user-select:all}
+#cajaCorreo .bts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#cajaCorreo .bts a,#cajaCorreo .bts button{font-family:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--sun);background:transparent;color:var(--fg);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+#cajaCorreo .bts a:hover,#cajaCorreo .bts button:hover{background:var(--sun);color:#000}
+#cajaCorreo .cerrar{margin-top:16px;background:none;border:0;color:var(--mut);font:inherit;cursor:pointer;text-decoration:underline}
 </style>
 </head>
 <body class="es">
@@ -462,11 +472,22 @@ footer{border-top:1px solid var(--line);padding:26px 0 calc(26px + env(safe-area
 
 </main>
 
-<footer><div class="wrap">© <span id="year"></span> Renegade Millennials · <span class="lang-es">Versión</span><span class="lang-en">Version</span> <span id="version-juego">0.9.47</span> · <a data-correo href="mailto:renegademillennialsgame@gmail.com"><span class="lang-es">Contacto</span><span class="lang-en">Contact</span></a></div></footer>
+<footer><div class="wrap">© <span id="year"></span> Renegade Millennials · <span class="lang-es">Versión</span><span class="lang-en">Version</span> <span id="version-juego">0.9.48</span> · <a data-correo href="mailto:renegademillennialsgame@gmail.com"><span class="lang-es">Contacto</span><span class="lang-en">Contact</span></a></div></footer>
 
 <div id="lb" hidden><img alt=""></div>
 <div id="vid" hidden role="dialog" aria-modal="true" aria-label="Trailer"><div class="vid-caja"><button class="vid-x" type="button" aria-label="Cerrar">&times;</button><div class="vid-marco"></div></div></div>
 
+<div id="cajaCorreo" role="dialog" aria-modal="true" aria-labelledby="cajaCorreoT"><div class="in">
+  <h3 id="cajaCorreoT"><span class="lang-es">Escríbenos</span><span class="lang-en">Write to us</span></h3>
+  <div class="dir" id="cajaCorreoDir"></div>
+  <div class="bts">
+    <button type="button" id="cajaCorreoCopia"><span class="lang-es">Copiar dirección</span><span class="lang-en">Copy address</span></button>
+    <a id="cajaCorreoGmail" target="_blank" rel="noopener">Gmail</a>
+    <a id="cajaCorreoOutlook" target="_blank" rel="noopener">Outlook</a>
+    <a id="cajaCorreoApp"><span class="lang-es">Programa de correo</span><span class="lang-en">Mail app</span></a>
+  </div>
+  <button type="button" class="cerrar" id="cajaCorreoX"><span class="lang-es">Cerrar</span><span class="lang-en">Close</span></button>
+</div></div>
 <script>
 (function () {
   "use strict";
@@ -551,7 +572,26 @@ footer{border-top:1px solid var(--line);padding:26px 0 calc(26px + env(safe-area
 
   /* --- correo de contacto --- */
   var correos = document.querySelectorAll("[data-correo]");
-  for (i = 0; i < correos.length; i++) if (CONFIG.contactEmail) { correos[i].href = "mailto:" + CONFIG.contactEmail; }
+  var caja = document.getElementById("cajaCorreo"), dir = CONFIG.contactEmail;
+  if (dir) {
+    document.getElementById("cajaCorreoDir").textContent = dir;
+    document.getElementById("cajaCorreoGmail").href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(dir);
+    document.getElementById("cajaCorreoOutlook").href = "https://outlook.live.com/mail/0/deeplink/compose?to=" + encodeURIComponent(dir);
+    document.getElementById("cajaCorreoApp").href = "mailto:" + dir;
+    var copia = document.getElementById("cajaCorreoCopia");
+    copia.onclick = function () {
+      var hecho = function () { copia.innerHTML = '<span class="lang-es">¡Copiada!</span><span class="lang-en">Copied!</span>'; };
+      if (navigator.clipboard) navigator.clipboard.writeText(dir).then(hecho, function () {}); else hecho();
+    };
+    var cierra = function () { caja.classList.remove("on"); };
+    document.getElementById("cajaCorreoX").onclick = cierra;
+    caja.onclick = function (e) { if (e.target === caja) cierra(); };
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") cierra(); });
+  }
+  for (i = 0; i < correos.length; i++) if (dir) {
+    correos[i].href = "mailto:" + dir;
+    correos[i].onclick = function (e) { e.preventDefault(); caja.classList.add("on"); document.getElementById("cajaCorreoCopia").focus(); };
+  }
 
   /* --- redes: salen las tres; la que aún no tiene enlace no lleva a ningún sitio hasta que se rellene arriba --- */
   var redes = [["discord", CONFIG.discordUrl, "Discord"], ["instagram", CONFIG.instagramUrl, "Instagram"], ["steam", CONFIG.steamUrl, "Steam"]];
