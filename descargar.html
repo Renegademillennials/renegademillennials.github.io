@@ -50,21 +50,19 @@ ol b{color:var(--sun);font-weight:600}
   <p class="lang-es">Si ya tienes tu clave, no tienes que comprar nada: descarga el juego aquí y actívalo con ella. Sin clave el juego no arranca.</p>
   <p class="lang-en">If you already have your key, you don't need to buy anything: download the game here and activate it with your key. The game won't start without one.</p>
   <ol class="lang-es">
-    <li><b>Descarga</b> el juego con el botón de tu ordenador: Windows, Mac o Linux. Se descarga directamente.</li>
+    <li><b>Descarga</b> el juego con el botón de abajo. Es para Windows y se descarga directamente.</li>
     <li><b>Descomprímelo</b> en la carpeta que quieras.</li>
-    <li><b>Abre</b> el juego («Renegade Millennials.exe» en Windows). En Mac, la primera vez: Ajustes del Sistema → Privacidad y seguridad → «Abrir igualmente».</li>
+    <li><b>Abre</b> el juego: «Renegade Millennials.exe».</li>
     <li><b>Escribe tu clave</b> cuando te la pida. Necesitas internet la primera vez. Una clave vale para 2 ordenadores.</li>
   </ol>
   <ol class="lang-en">
-    <li><b>Download</b> the game with the button for your computer: Windows, Mac or Linux. It downloads straight away.</li>
+    <li><b>Download</b> the game with the button below. It's for Windows and downloads straight away.</li>
     <li><b>Unzip</b> it anywhere you like.</li>
-    <li><b>Open</b> the game ("Renegade Millennials.exe" on Windows). On Mac, the first time: System Settings → Privacy &amp; Security → "Open Anyway".</li>
+    <li><b>Open</b> the game: "Renegade Millennials.exe".</li>
     <li><b>Type your key</b> when asked. You need internet the first time. One key works on 2 computers.</li>
   </ol>
   <div class="acciones">
     <a class="btn sec" id="d-windows" href="#" data-so="Windows" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg><span>Windows</span></a>
-    <a class="btn sec" id="d-mac" href="#" data-so="Mac" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg><span>Mac</span></a>
-    <a class="btn sec" id="d-linux" href="#" data-so="Linux" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg><span>Linux</span></a>
   </div>
   <p class="nota"><span class="lang-es">Unos 1,9 GB. El juego no arranca sin clave.</span><span class="lang-en">About 1.9 GB. The game won't start without a key.</span></p>
   <div class="acciones">
@@ -77,10 +75,11 @@ ol b{color:var(--sun);font-weight:600}
 (function () {
   /* Descarga DIRECTA del juego completo para quien ya tiene clave (José, 2026-11-29: nada de ir a itch.io).
      Los zips están en la release «juego» de GitHub. Versión nueva = sustituir los tres archivos de esa release
-     con el MISMO nombre (Renegade-Millennials-Windows.zip, -Mac.zip, -Linux.zip). Vacío = botones apagados con «muy pronto». */
+     con el MISMO nombre (Renegade-Millennials-Windows.zip). Solo Windows (José, 2026-12-08: Mac y Linux, más adelante con Steam).
+     Vacío = botón apagado con «muy pronto». */
   var DESCARGA_BASE = "https://github.com/Renegademillennials/renegademillennials.github.io/releases/download/juego/Renegade-Millennials-";
-  var ua = navigator.userAgent || "", mio = /Mac/.test(ua) && !/iPhone|iPad/.test(ua) ? "Mac" : (/Linux/.test(ua) && !/Android/.test(ua) ? "Linux" : "Windows");
-  ["windows", "mac", "linux"].forEach(function (k) {
+  var mio = "Windows";
+  ["windows"].forEach(function (k) {
     var b = document.getElementById("d-" + k), so = b.getAttribute("data-so");
     if (!DESCARGA_BASE) return;
     b.href = DESCARGA_BASE + so + ".zip"; b.setAttribute("download", ""); b.removeAttribute("aria-disabled");
