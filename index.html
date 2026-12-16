@@ -508,11 +508,31 @@ footer{border-top:1px solid var(--line);padding:26px 0 calc(26px + env(safe-area
     if (!id || !vid) return;
     var marco = vid.querySelector(".vid-marco");
     function cierra() { vid.hidden = true; marco.innerHTML = ""; document.body.style.overflow = ""; }
+    function cargaVimeo(listo) {      /* el control del reproductor de Vimeo, solo cuando alguien abre el tráiler */
+      if (window.Vimeo && window.Vimeo.Player) { listo(); return; }
+      var s = document.createElement("script");
+      s.src = "https://player.vimeo.com/api/player.js"; s.onload = listo;
+      document.head.appendChild(s);
+    }
+    function vigilaFinal(iframe) {      /* al acabar se cierra y vuelve a la portada, sin la pantalla de otros vídeos de Vimeo (José, 2026-12-16) */
+      cargaVimeo(function () {
+        if (!iframe.isConnected) return;
+        var rep = new Vimeo.Player(iframe);
+        function fin() {
+          if (!iframe.isConnected) return;
+          if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
+          cierra();
+        }
+        rep.on("ended", fin);
+        rep.on("timeupdate", function (t) { if (t.duration && t.seconds >= t.duration - 0.4) fin(); });
+      });
+    }
     function abre(e) {
       e.preventDefault();
       var h = String(id).split("/"), url = "https://player.vimeo.com/video/" + h[0] + "?" + (h[1] ? "h=" + h[1] + "&" : "") +
         "autoplay=1&title=0&byline=0&portrait=0&badge=0&vimeo_logo=0&dnt=1&color=ff6a1a";
       marco.innerHTML = '<iframe src="' + url + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Renegade Millennials trailer"></iframe>';
+      vigilaFinal(marco.firstChild);
       vid.hidden = false; document.body.style.overflow = "hidden";
     }
     document.querySelectorAll("[data-trailer]").forEach(function (b) { b.hidden = false; b.addEventListener("click", abre); });
